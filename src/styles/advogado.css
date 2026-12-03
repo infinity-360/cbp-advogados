@@ -1,0 +1,32 @@
+/* OS SÓCIOS: três retratos em pé, com o nome em serifa e a OAB embaixo; depois a grade do Instagram.
+   Enquanto não chegam os retratos, a vaga mostra a inicial do sócio sobre um fio. */
+.advogado { padding: var(--folga) 0; }
+.advogado__titulo { margin-bottom: calc(48 * var(--su)); text-align: center; }
+
+.socios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(32 * var(--su)); margin: 0; padding: 0; list-style: none; }
+.socio__foto, .socio__img { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--fio); border-radius: calc(6 * var(--su)); filter: var(--retrato-filtro); }
+.socio__foto span { font: 900 calc(160 * var(--su))/1 var(--display); color: var(--fio); }
+.socio__nome { margin-top: calc(20 * var(--su)); font: 400 calc(28 * var(--su))/1.1 var(--serifa); color: var(--titulo); }
+.socio__oab { margin-top: calc(6 * var(--su)); font: 500 var(--f-rotulo)/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--apoio); }
+
+.insta { margin-top: var(--folga); }
+.insta__cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: calc(28 * var(--su)); }
+.insta__titulo { font: 400 calc(36 * var(--su))/1.1 var(--serifa); color: var(--titulo); }
+.insta__grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(12 * var(--su)); margin: 0; padding: 0; list-style: none; }
+.insta__post { position: relative; display: block; overflow: hidden; border-radius: calc(6 * var(--su)); }
+.insta__post img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: scale var(--dur-m) var(--out), filter var(--dur-m) var(--out); }
+.insta__play { position: absolute; top: 10px; right: 10px; width: 0; height: 0; border-left: 14px solid #fff; border-block: 9px solid transparent; filter: drop-shadow(0 0 4px rgb(0 0 0 / 0.5)); }
+@media (hover: hover) {
+  html:not(.is-scrolling) .insta__grade:hover .insta__post:not(:hover) img { filter: blur(3px) brightness(0.6); }
+  html:not(.is-scrolling) .insta__post:hover img { scale: 1.04; }
+}
+.insta__post:focus-visible { outline: 2px solid var(--titulo); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+  .advogado__titulo { margin-bottom: calc(32 * var(--su)); text-align: left; }
+  .socios { grid-template-columns: 1fr; gap: calc(36 * var(--su)); }
+  .socio__foto span { font-size: calc(120 * var(--su)); }
+  .insta__cabeca { flex-direction: column; }
+  .insta__titulo { font-size: calc(28 * var(--su)); }
+  .insta__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
